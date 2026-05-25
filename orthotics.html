@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a4d8c;
+            --primary-light: #1a6fc4;
+            --primary-dark: #063a6b;
+            --accent: #e8f1f8;
+            --text: #1a1a2e;
+            --text-light: #4a4a5a;
+            --text-muted: #7a7a8a;
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(10, 77, 140, 0.08);
+            --shadow-lg: 0 10px 40px rgba(10, 77, 140, 0.12);
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* NAV */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo i { font-size: 1.4rem; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .dropdown { position: relative; }
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 8px 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border);
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .dropdown-menu a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        .nav-cta {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(10, 77, 140, 0.3);
+        }
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        /* PAGE HEADER */
+        .page-header {
+            padding: 140px 24px 80px;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--accent) 100%);
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .breadcrumb a:hover { text-decoration: underline; }
+        /* SECTIONS */
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+        .section-label {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+        /* BUTTONS */
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(10, 77, 140, 0.3);
+        }
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid var(--border);
+        }
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        .btn-text {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s;
+        }
+        .btn-text:hover { gap: 10px; }
+        /* CONTENT */
+        .content-section {
+            padding: 80px 24px;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .content-grid.reverse { direction: rtl; }
+        .content-grid.reverse > * { direction: ltr; }
+        .img-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+        .img-placeholder span {
+            font-size: 0.85rem;
+            margin-top: 12px;
+            color: var(--text-muted);
+        }
+        .content-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        .content-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .feature-list {
+            list-style: none;
+            margin: 24px 0;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--text-light);
+        }
+        .feature-list li i {
+            color: var(--primary);
+            margin-top: 4px;
+            font-size: 0.9rem;
+        }
+        /* CARDS */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .info-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .info-card .icon {
+            width: 56px;
+            height: 56px;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .info-card:hover .icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .info-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .info-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        /* CTA BOX */
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-lg);
+            padding: 60px 48px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            margin: 60px auto;
+            max-width: 900px;
+        }
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .cta-box h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .cta-box p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+        .cta-box .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            position: relative;
+        }
+        .cta-box .btn-primary:hover {
+            background: var(--off-white);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        /* FOOTER */
+        .footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 60px 24px 24px;
+        }
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        .footer-col h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer-col a {
+            display: block;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: var(--white); }
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+        /* MOBILE */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .page-header h1 { font-size: 2.2rem; }
+            .content-grid { grid-template-columns: 1fr; }
+            .content-grid.reverse { direction: ltr; }
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .page-header { padding: 120px 24px 60px; }
+            .page-header h1 { font-size: 1.8rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+            .cta-box { padding: 40px 24px; }
+            .cta-box h2 { font-size: 1.6rem; }
+        }
+    </style>
+<title>Orthotics Services | Suntech</title><base target="_blank">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i>
+                Suntech
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="prosthetics.html"><i class="fas fa-wheelchair" style="margin-right:8px;"></i>Prosthetics</a>
+                        <a href="orthotics.html"><i class="fas fa-shoe-prints" style="margin-right:8px;"></i>Orthotics</a>
+                        <a href="silicone-prosthetics.html"><i class="fas fa-hand-sparkles" style="margin-right:8px;"></i>Silicone Prosthetics</a>
+                        <a href="brace-services.html"><i class="fas fa-crutch" style="margin-right:8px;"></i>Brace Services</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="index.html#contact" class="nav-cta">Book Consultation</a></li>
+            </ul>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="section-container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <i class="fas fa-chevron-right" style="font-size:0.7rem;"></i>
+                <span>Orthotics</span>
+            </div>
+            <h1>Orthotics Services</h1>
+            <p>Custom and prefabricated orthotic devices designed to support, align, and improve your body's function and mobility.</p>
+        </div>
+    </section>
+
+    <section class="content-section" style="background:var(--white);">
+        <div class="section-container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <span class="section-label">What We Offer</span>
+                    <h2>Comprehensive Orthotic Care</h2>
+                    <p>Orthotics are specialized devices that support, align, or correct the function of your musculoskeletal system. At Suntech, we provide both custom-made and prefabricated orthotic solutions tailored to your specific condition and lifestyle needs.</p>
+                    <p>Our certified orthotists conduct thorough assessments to determine the best device for you, whether you need support for your feet, ankles, knees, spine, or upper body. We use advanced materials and fabrication techniques to ensure comfort, durability, and effectiveness.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> <span>Biomechanical assessment and gait analysis</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Custom molding and 3D scanning technology</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Lightweight, breathable, and durable materials</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Adjustable and growth-accommodating designs</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Ongoing fitting adjustments and maintenance</span></li>
+                    </ul>
+                    <a href="index.html#contact" class="btn-primary">
+                        <i class="fas fa-calendar-check"></i>
+                        Book an Orthotics Consultation
+                    </a>
+                </div>
+                                <img src="images/orthotics.jpg" alt="Custom orthotic device" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:20px; box-shadow:0 10px 40px rgba(10,77,140,0.12); display:block;">
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" style="background:var(--off-white);">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Orthotic Solutions</span>
+                <h2>Types of Orthotics We Provide</h2>
+                <p>From foot support to spinal bracing, we offer a full spectrum of orthotic devices.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-shoe-prints"></i></div>
+                    <h3>Foot Orthotics (Insoles)</h3>
+                    <p>Custom insoles designed to correct foot alignment, reduce pain, and improve walking comfort for conditions like flat feet and plantar fasciitis.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-socks"></i></div>
+                    <h3>Ankle-Foot Orthoses (AFO)</h3>
+                    <p>Braces that support the ankle and foot, commonly used for drop foot, stroke recovery, and neurological conditions.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-leg"></i></div>
+                    <h3>Knee Orthoses (KO)</h3>
+                    <p>Knee braces for stability, pain relief, and post-injury or post-surgical recovery support.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-user"></i></div>
+                    <h3>Spinal Orthoses</h3>
+                    <p>Back and neck braces for scoliosis, spinal fractures, post-surgical support, and degenerative conditions.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-child"></i></div>
+                    <h3>Pediatric Orthotics</h3>
+                    <p>Specialized orthotic devices for children with developmental conditions, clubfoot, cerebral palsy, and growth-related needs.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon"><i class="fas fa-hand-paper"></i></div>
+                    <h3>Upper Extremity Orthoses</h3>
+                    <p>Wrist, hand, and arm braces for fractures, tendon injuries, carpal tunnel, and post-surgical rehabilitation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" style="background:var(--white);">
+        <div class="section-container">
+            <div class="content-grid reverse">
+                <div class="content-text">
+                    <span class="section-label">Conditions We Treat</span>
+                    <h2>Who Can Benefit from Orthotics?</h2>
+                    <p>Orthotic devices can help people of all ages manage a wide range of conditions and improve their quality of life.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> <span>Diabetes-related foot complications</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Arthritis and joint degeneration</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Post-stroke and neurological conditions</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Sports injuries and post-surgical recovery</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Scoliosis and spinal deformities</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Cerebral palsy and developmental conditions</span></li>
+                        <li><i class="fas fa-check-circle"></i> <span>Drop foot and gait abnormalities</span></li>
+                    </ul>
+                </div>
+                                <img src="images/orthotics-conditions.jpg" alt="Patient using orthotic brace" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:20px; box-shadow:0 10px 40px rgba(10,77,140,0.12); display:block;">
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" style="background:var(--off-white); padding-bottom:40px;">
+        <div class="section-container">
+            <div class="cta-box">
+                <h2>Find the Right Orthotic Solution for You</h2>
+                <p>Our orthotists are ready to assess your needs and recommend the best device for your condition and lifestyle.</p>
+                <a href="index.html#contact" class="btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Schedule Your Assessment
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    Suntech
+                </a>
+                <p>Restoring mobility and rebuilding lives across Nigeria with compassionate care and advanced prosthetic technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="prosthetics.html">Prosthetics</a>
+                <a href="orthotics.html">Orthotics</a>
+                <a href="silicone-prosthetics.html">Silicone Prosthetics</a>
+                <a href="brace-services.html">Brace Services</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="about.html#team">Our Team</a>
+                <a href="index.html#testimonials">Testimonials</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#faq">FAQ</a>
+                <a href="#insurance">Insurance Info</a>
+                <a href="#care">Patient Care</a>
+                <a href="#resources">Resources</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Suntech Prosthetics. All rights reserved.</p>
+            <p>Designed with care for better mobility.</p>
+        </div>
+    </footer>
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

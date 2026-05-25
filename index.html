@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suntech Prosthetics | Restoring Mobility, Rebuilding Lives</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a4d8c;
+            --primary-light: #1a6fc4;
+            --primary-dark: #063a6b;
+            --accent: #e8f1f8;
+            --text: #1a1a2e;
+            --text-light: #4a4a5a;
+            --text-muted: #7a7a8a;
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(10, 77, 140, 0.08);
+            --shadow-lg: 0 10px 40px rgba(10, 77, 140, 0.12);
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo i { font-size: 1.4rem; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 8px 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border);
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .dropdown-menu a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        .nav-cta {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(10, 77, 140, 0.3);
+        }
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 24px 8px;
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--accent) 100%);
+            position: relative;
+            overflow: hidden;
+            /* padding-bottom: -5px; */
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(10,77,140,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            /* align-self: start;
+            padding-top: 200px; */
+        
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+        .hero-badge i { color: #22c55e; }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text);
+            margin-bottom: 24px;
+        }
+        .hero h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: rgba(10,77,140,0.12);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 36px;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(10, 77, 140, 0.3);
+        }
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid var(--border);
+        }
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        .hero-image {
+            position: relative;
+            z-index: 2;
+            padding-top: 6px;
+        }
+        .hero-image .img-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+            border-radius: var(--radius-lg) var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 4rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            /* margin-bottom: 500px; */
+        }
+        .hero-image .img-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230a4d8c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .hero-image .img-placeholder span {
+            font-size: 0.9rem;
+            margin-top: 16px;
+            color: var(--text-muted);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(10, 77, 140, 0.1);
+        }
+        .stat-item h4 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 6px 0 0 0;
+        }
+
+        /* ===== ABOUT PREVIEW ===== */
+        .about-preview {
+            padding: 60px 24px ;
+            background: var(--white);
+            margin-top: 1px;
+        }
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+        .section-label {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-img {
+            position: relative;
+        }
+        .about-img .img-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(145deg, #e0f2fe, #bae6fd);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+        .about-img .img-placeholder span {
+            font-size: 0.85rem;
+            margin-top: 12px;
+            color: var(--text-muted);
+        }
+        .about-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .feature-item i {
+            width: 36px;
+            height: 36px;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .feature-item div h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .feature-item div p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .btn-text {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.2s;
+        }
+        .btn-text:hover { gap: 10px; }
+
+        /* ===== SERVICES ===== */
+        .services {
+            padding: 100px 24px;
+            background: var(--off-white);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+            transition: all 0.3s;
+        }
+        .service-card:hover .service-icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .service-link {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ===== WHY SUNTECH ===== */
+        .why-suntech {
+            padding: 100px 24px;
+            background: var(--white);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .why-card {
+            padding: 40px 32px;
+            border-radius: var(--radius-lg);
+            background: var(--off-white);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .why-card:hover {
+            background: var(--white);
+            border-color: var(--border);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        .why-card .icon {
+            width: 56px;
+            height: 56px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 24px;
+        }
+        .why-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .why-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 100px 24px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: var(--white);
+        }
+        .testimonials .section-header h2,
+        .testimonials .section-header p { color: var(--white); }
+        .testimonials .section-label { color: #93c5fd; }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .testimonial-card .stars {
+            color: #fbbf24;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+        .testimonial-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-style: italic;
+            opacity: 0.95;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .author-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .author-info p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin: 0;
+            font-style: normal;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 100px 24px;
+            background: var(--off-white);
+        }
+        .cta-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-lg);
+            padding: 60px 48px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .cta-box h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .cta-box p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+        .cta-box .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            position: relative;
+        }
+        .cta-box .btn-primary:hover {
+            background: var(--off-white);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            padding: 100px 24px;
+            background: var(--white);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .contact-info > p {
+            color: var(--text-light);
+            margin-bottom: 36px;
+            font-size: 1.05rem;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .contact-detail i {
+            width: 44px;
+            height: 44px;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .contact-detail div h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .contact-detail div p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .contact-form {
+            background: var(--off-white);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background: var(--white);
+            transition: all 0.2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(10,77,140,0.08);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 60px 24px 24px;
+        }
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        .footer-col h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer-col a {
+            display: block;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: var(--white); }
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+                /* Scroll-triggered animations */
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .animate.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content p { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .hero-image { order: -1; max-width: 400px; margin: 0 auto; }
+            .hero-stats { left: 50%; transform: translateX(-50%); }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img { order: -1; max-width: 500px; margin: 0 auto; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+            .form-row { grid-template-columns: 1fr; }
+            .cta-box { padding: 40px 24px; }
+            .cta-box h2 { font-size: 1.6rem; }
+        }
+        /* ===== MOBILE MENU ===== */
+@media (max-width: 1024px) {
+    .nav-links {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: flex;
+        background: var(--white);
+        flex-direction: column;
+        padding: 24px;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    .nav-links.active {
+        display: flex;
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+    }
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+    .nav-links a {
+        display: block;
+        padding: 16px 0;
+        font-size: 1.1rem;
+    }
+    .dropdown-menu {
+        position: static;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        box-shadow: none;
+        border: none;
+        padding: 0 0 0 16px;
+        display: none;
+    }
+    .dropdown.active .dropdown-menu {
+        display: block;
+    }
+    .dropdown-toggle {
+        justify-content: space-between;
+    }
+    .nav-cta {
+        margin-top: 12px;
+        text-align: center;
+        justify-content: center;
+    }
+    .mobile-toggle {
+        display: block;
+    }
+}
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i>
+                Suntech
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle">Services <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="prosthetics.html"><i class="fas fa-wheelchair" style="margin-right:8px;"></i>Prosthetics</a>
+                        <a href="orthotics.html"><i class="fas fa-shoe-prints" style="margin-right:8px;"></i>Orthotics</a>
+                        <a href="silicone-prosthetics.html"><i class="fas fa-hand-sparkles" style="margin-right:8px;"></i>Silicone Prosthetics</a>
+                        <a href="brace-services.html"><i class="fas fa-crutch" style="margin-right:8px;"></i>Brace Services</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Book Consultation</a></li>
+            </ul>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge animate">
+                    <i class="fas fa-circle"></i>
+                    Leading Prosthetics Provider in Nigeria
+                </div>
+                <h1 class="animate delay-1">Restoring <span>Mobility</span>,<br>Rebuilding <span>Lives</span></h1>
+                <p class="animate delay-2">We ensure everyone involved is on the same page when it comes to your recovery and rehabilitation. From consultation to fitting, our team ensures a smooth process so you can focus on getting back to doing the things you love.</p>
+                <div class="hero-buttons animate delay-3">
+                    <a href="#contact" class="btn-primary">
+                        <i class="fas fa-calendar-check"></i>
+                        Book a Consultation
+                    </a>
+                    <a href="about.html" class="btn-secondary">
+                        <i class="fas fa-play-circle"></i>
+                        Learn More
+                    </a>
+                </div>
+                <div class="hero-stats animate delay-4">
+                    <div class="stat-item">
+                        <h4>15+</h4>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>5,000+</h4>
+                        <p>Lives Restored</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>50+</h4>
+                        <p>Expert Specialists</p>
+                    </div>
+                </div>
+            </div>
+                            <div class="hero-image animate delay-2">
+                    <img src="images\hero.jpg" alt="Suntech prosthetic patient" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius: 20px 20px; box-shadow:0 10px 40px rgba(0, 2, 3, 0.12); display:block;">
+                </div>
+        </div>
+    </section>
+
+    <!-- ABOUT PREVIEW -->
+    <section class="about-preview">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">About Us</span>
+                <h2>Compassionate Care, Advanced Technology</h2>
+                <p>We combine cutting-edge prosthetic technology with personalized care to help you reclaim your independence.</p>
+            </div>
+            <div class="about-grid">
+                                <div class="about-img">
+                    <img src="images/about.jpg" alt="Suntech facility or team" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:20px; box-shadow:0 10px 40px rgba(10,77,140,0.12); display:block;">
+                </div>
+                <div class="about-content">
+                    <h3>Your Recovery Journey Starts Here</h3>
+                    <p>At Suntech, we understand that every patient's journey is unique. From the initial conversation and consultation to dealing with insurance, fittings, physical therapy, and everything in between — our team ensures a smooth process.</p>
+                    <p>We are here for you, every step of the way. Our multidisciplinary approach includes your physician, physical therapist, home health care provider, and your family.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-user-md"></i>
+                            <div>
+                                <h4>Expert Team</h4>
+                                <p>Board-certified specialists</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-microchip"></i>
+                            <div>
+                                <h4>Modern Tech</h4>
+                                <p>Latest prosthetic solutions</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <h4>Patient First</h4>
+                                <p>Personalized care plans</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Quality Assured</h4>
+                                <p>Certified materials & processes</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="about.html" class="btn-text">Learn More About Us <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Our Services</span>
+                <h2>Comprehensive Prosthetic & Orthotic Solutions</h2>
+                <p>We offer a full range of services designed to meet your unique needs and help you live life without limits.</p>
+            </div>
+            <div class="services-grid">
+                <a href="prosthetics.html" class="service-card">
+                    <div class="service-icon"><i class="fas fa-wheelchair"></i></div>
+                    <h3>Prosthetics</h3>
+                    <p>Custom-fitted artificial limbs designed for comfort, function, and natural movement.</p>
+                    <span class="service-link">Learn More <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></span>
+                </a>
+                <a href="orthotics.html" class="service-card">
+                    <div class="service-icon"><i class="fas fa-shoe-prints"></i></div>
+                    <h3>Orthotics</h3>
+                    <p>Specialized braces and supports to correct alignment and improve mobility.</p>
+                    <span class="service-link">Learn More <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></span>
+                </a>
+                <a href="silicone-prosthetics.html" class="service-card">
+                    <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <h3>Silicone Prosthetics</h3>
+                    <p>Ultra-realistic cosmetic prosthetics that look and feel incredibly natural.</p>
+                    <span class="service-link">Learn More <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></span>
+                </a>
+                <a href="brace-services.html" class="service-card">
+                    <div class="service-icon"><i class="fas fa-crutch"></i></div>
+                    <h3>Brace Services</h3>
+                    <p>Custom and prefabricated braces for support, protection, and rehabilitation.</p>
+                    <span class="service-link">Learn More <i class="fas fa-arrow-right" style="font-size:0.75rem;"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY SUNTECH -->
+    <section class="why-suntech">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Why Choose Us</span>
+                <h2>The Suntech Difference</h2>
+                <p>We're not just building prosthetics — we're rebuilding confidence, independence, and quality of life.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="icon"><i class="fas fa-handshake"></i></div>
+                    <h3>End-to-End Support</h3>
+                    <p>From your first consultation through fitting, training, and follow-up care — we're with you at every step of your recovery journey.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Custom Solutions</h3>
+                    <p>Every prosthetic and orthotic device is uniquely crafted to match your anatomy, lifestyle, and personal goals for optimal comfort and function.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Expert Team</h3>
+                    <p>Our certified prosthetists and orthotists bring decades of combined experience, continuous training, and genuine compassion to every patient.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon"><i class="fas fa-hospital"></i></div>
+                    <h3>Modern Facilities</h3>
+                    <p>State-of-the-art fabrication labs and fitting rooms equipped with the latest technology to ensure precision and the highest quality outcomes.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon"><i class="fas fa-file-medical"></i></div>
+                    <h3>Insurance Assistance</h3>
+                    <p>We help navigate insurance claims and paperwork, making the process as smooth as possible so you can focus on what matters most.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <h3>Ongoing Care</h3>
+                    <p>Your relationship with us doesn't end at fitting. We provide continuous adjustments, maintenance, and support throughout your journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Testimonials</span>
+                <h2>Stories of Hope & Recovery</h2>
+                <p>Hear from patients whose lives have been transformed by our care and commitment.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"After my accident, I thought I'd never walk normally again. The team at Suntech not only gave me a prosthetic leg that fits perfectly, but they gave me my confidence back. I can now play with my kids again."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">OA</div>
+                        <div class="author-info">
+                            <h4>Oluwaseun A.</h4>
+                            <p>Below-Knee Prosthetic Patient</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"The attention to detail is incredible. My silicone hand prosthetic looks so natural that most people don't even notice. The team treated me with such dignity and patience throughout the entire process."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CN</div>
+                        <div class="author-info">
+                            <h4>Chinaza N.</h4>
+                            <p>Silicone Prosthetic Patient</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"From the first phone call to my final fitting, the experience was seamless. They handled my insurance, explained everything clearly, and made sure my orthotic brace was comfortable for daily wear."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EM</div>
+                        <div class="author-info">
+                            <h4>Emmanuel M.</h4>
+                            <p>Orthotic Brace Patient</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="section-container">
+            <div class="cta-box">
+                <h2>Ready to Take the First Step?</h2>
+                <p>Schedule a free consultation with our specialists and discover how we can help you regain your mobility and independence.</p>
+                <a href="#contact" class="btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Your Free Consultation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Get In Touch</span>
+                <h2>Book Your Consultation</h2>
+                <p>Fill out the form below and our team will reach out to schedule your appointment.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Have questions? We're here to help. Reach out to us through any of the channels below.</p>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>[Your Address], Lagos, Nigeria</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>[Your Phone Number]</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>info@suntechnigeria.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon - Fri: 8:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you shortly to confirm your appointment.');">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" placeholder="+234..." required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Interested In</label>
+                            <select required>
+                                <option value="">Select a service</option>
+                                <option value="prosthetics">Prosthetics</option>
+                                <option value="orthotics">Orthotics</option>
+                                <option value="silicone">Silicone Prosthetics</option>
+                                <option value="brace">Brace Services</option>
+                                <option value="other">Other / Not Sure</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message (Optional)</label>
+                            <textarea placeholder="Tell us a bit about your needs..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+                            <i class="fas fa-paper-plane"></i>
+                            Request Consultation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    Suntech
+                </a>
+                <p>Restoring mobility and rebuilding lives across Nigeria with compassionate care and advanced prosthetic technology.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="prosthetics.html">Prosthetics</a>
+                <a href="orthotics.html">Orthotics</a>
+                <a href="silicone-prosthetics.html">Silicone Prosthetics</a>
+                <a href="brace-services.html">Brace Services</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="about.html">About Us</a>
+                <a href="about.html#team">Our Team</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#faq">FAQ</a>
+                <a href="#insurance">Insurance Info</a>
+                <a href="#care">Patient Care</a>
+                <a href="#resources">Resources</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Suntech Prosthetics. All rights reserved.</p>
+            <p>Designed with care for better mobility.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+        // Mobile menu toggle
+const mobileToggle = document.querySelector('.mobile-toggle');
+const navLinks = document.querySelector('.nav-links');
+const dropdowns = document.querySelectorAll('.dropdown');
+
+mobileToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    mobileToggle.querySelector('i').classList.toggle('fa-bars');
+    mobileToggle.querySelector('i').classList.toggle('fa-times');
+});
+
+// Close menu when clicking a link
+navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', (e) => {
+
+        if (link.classList.contains('dropdown-toggle')) return;
+
+        navLinks.classList.remove('active');
+        mobileToggle.querySelector('i').classList.add('fa-bars');
+        mobileToggle.querySelector('i').classList.remove('fa-times');
+    });
+});
+
+// Mobile dropdown toggle
+dropdowns.forEach(drop => {
+    const toggle = drop.querySelector('.dropdown-toggle');
+    toggle.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            drop.classList.toggle('active');
+        }
+    });
+});
+
+// Scroll-triggered animations
+const revealElements = document.querySelectorAll('.animate');
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target); // animate once only
+        }
+    });
+}, {
+    threshold: 0.15,  // triggers when 15% of element is visible
+    rootMargin: '0px 0px -50px 0px'  // slight delay before triggering
+});
+
+revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
